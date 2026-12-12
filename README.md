@@ -6,6 +6,45 @@ Three platform-specific setups are provided. Each produces the same cluster topo
 
 ---
 
+## What this lab is for
+
+A small but real Kubernetes cluster: separate machines for the load balancer,
+the control plane and the workers, built with kubeadm the way many
+self-managed clusters are. Every node is a full Ubuntu VM you can SSH into.
+Use it for what a cluster in containers cannot show:
+
+- **Node and control-plane security.** kubelet configuration and
+  authentication, API server and etcd flags, certificates kubeadm generates,
+  audit logging, encryption at rest, admission plugins, running
+  kube-bench (CIS benchmark) against a kubeadm cluster and fixing findings.
+- **Host hardening.** kernel parameters, AppArmor/seccomp profiles on a real
+  kernel, container runtime (containerd) configuration, what a privileged pod
+  or a hostPath mount can reach on the node.
+- **Multi-node behaviour.** scheduling across workers, taints, drains, node
+  failure (stop a VM), DaemonSets, NetworkPolicy and pod traffic between
+  nodes over the CNI (Flannel).
+- **Infrastructure outside the cluster.** an HAProxy load balancer in front of
+  the API server and the ingress, an NFS server for persistent volumes,
+  PostgreSQL on a separate VM: the shape of an on-prem or data-centre setup.
+- **Operations and observability.** Prometheus, Grafana and Alertmanager
+  are installed: metrics for every node and workload, alerts, detecting
+  attacks or misconfiguration from metrics.
+- **GitOps and secrets.** Argo CD, Vault and External Secrets Operator, as in
+  the lighter lab.
+- **CKA/CKS-style practice.** upgrading a kubeadm cluster, restoring etcd,
+  troubleshooting a broken node or kubelet.
+
+What it costs: four VMs take about 11 GB of RAM and one CPU core even when
+idle, about 18 GB of disk, and `sudo` to set up the host network on the first
+start and after every VM restart. Applications are served over plain HTTP.
+
+For identity, authorization and most application-level security labs
+(OIDC, token exchange, OpenFGA, Vault, supply chain), the lighter
+[k8s-lab](https://github.com/denyall-dev/k8s-lab) is quicker: one command,
+HTTPS with a local CA, Keycloak and OpenFGA included.
+
+---
+
 ## Setup Guides
 
 Choose the guide that matches your operating system and hypervisor.
@@ -77,7 +116,7 @@ Applications deployed by Terraform after cluster creation:
 
 ## Lighter alternative
 
-If you do not need real VMs (separate nodes, kubeadm, HAProxy in front), [k8s-lab](https://github.com/denyall-dev/k8s-lab) runs a single-node k3d cluster in Docker with one command.
+If you do not need real VMs (separate nodes, kubeadm, HAProxy in front), [k8s-lab](https://github.com/denyall-dev/k8s-lab) runs a k3d cluster in Docker with one command, with one node or several (`agents` in its `lab.ini`).
 
 ## Thanks
 
