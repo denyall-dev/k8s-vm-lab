@@ -1,0 +1,19 @@
+# Changelog
+
+Every release of k8s-vm-lab, newest first. Since 0.1.0 this file is written by
+[release-please](https://github.com/googleapis/release-please) from the commit
+messages; the component versions of each release are on its
+[GitHub release](https://github.com/denyall-dev/k8s-vm-lab/releases).
+
+## 0.1.0 (2026-12-12)
+
+The first release: everything the lab could do on that date.
+
+### Features
+
+* A kubeadm cluster on local VMs with Terraform: one control plane, two workers, an HAProxy load balancer, an NFS server and PostgreSQL on separate VMs; Multipass (macOS) or Vagrant/VirtualBox
+* Apps: Argo CD, ingress-nginx, metrics-server, kube-prometheus-stack (Prometheus, Grafana, Alertmanager), NFS provisioner, Vault with auto-unseal from a Kubernetes Secret, External Secrets Operator
+
+### Documentation
+
+* README: what this lab is for, which lab when (with k8s-lab), setup guides for macOS and VirtualBox

@@ -115,6 +115,26 @@ Applications deployed by Terraform after cluster creation:
 
 ---
 
+## Versions and releases
+
+Releases follow [semantic versioning](https://semver.org) and are made by
+[release-please](https://github.com/googleapis/release-please). Each
+[release](https://github.com/denyall-dev/k8s-vm-lab/releases) lists what changed and
+a table of every component version it deploys; [CHANGELOG.md](CHANGELOG.md)
+has the whole history.
+
+| Version part | Changes when | Commit prefix |
+| --- | --- | --- |
+| patch `0.1.x` | fixes, documentation, component updates that need nothing from you | `fix:` `docs:` `deps:` |
+| minor `0.x.0` | a new component, command or topic; until 1.0 also breaking changes | `feat:`, breaking: `feat!:` |
+| major `x.0.0` | from 1.0 on: a change that needs a new `lab.ini` or a rebuilt cluster | `feat!:` / `BREAKING CHANGE:` |
+
+To use a release: `git checkout v0.1.0`.
+
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org):
+`feat: …`, `fix: …`, `docs: …`, `deps: …`, `ci: …`, `chore: …`. Commits with
+other prefixes or none are left out of the release notes.
+
 ## Which lab when
 
 Two labs, same idea (a platform from Git, secrets from Vault), different depth.
