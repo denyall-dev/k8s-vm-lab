@@ -1,0 +1,19 @@
+# Files in this repo are uploaded verbatim to Linux VMs by Terraform's
+# remote-exec/file provisioners and by cloud-init. With core.autocrlf=true
+# (the Git for Windows default) a checkout rewrites them to CRLF, which
+# makes the shebang `#!/bin/bash\r` and the interpreter unfindable:
+#
+#   bash: /tmp/terraform_*.sh: /bin/bash^M: bad interpreter
+#   Error: remote-exec provisioner error ... Process exited with status 126
+#
+# Force LF on everything that lands on a Linux host.
+
+*.sh            text eol=lf
+*.yaml          text eol=lf
+*.yml           text eol=lf
+*.tpl           text eol=lf
+*.cfg           text eol=lf
+
+# Windows-side scripts keep CRLF.
+*.ps1           text eol=crlf
+*.cmd           text eol=crlf
