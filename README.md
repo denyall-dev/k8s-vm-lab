@@ -38,10 +38,11 @@ What it costs: four VMs take about 11 GB of RAM and one CPU core even when
 idle, about 18 GB of disk, and `sudo` to set up the host network on the first
 start and after every VM restart. Applications are served over plain HTTP.
 
-For identity, authorization and most application-level security labs
-(OIDC, token exchange, OpenFGA, Vault, supply chain), the lighter
-[k8s-lab](https://github.com/denyall-dev/k8s-lab) is quicker: one command,
-HTTPS with a local CA, Keycloak and OpenFGA included.
+For a CI/CD pipeline with a free GitHub organization (code to running app,
+then DevSecOps on top), identity, authorization and most application-level
+security labs, use the lighter [k8s-lab](https://github.com/denyall-dev/k8s-lab):
+one command, HTTPS with a local CA, Keycloak and OpenFGA included, and the
+pipeline already wired. See [Which lab when](#which-lab-when).
 
 ---
 
@@ -114,9 +115,36 @@ Applications deployed by Terraform after cluster creation:
 
 ---
 
-## Lighter alternative
+## Which lab when
 
-If you do not need real VMs (separate nodes, kubeadm, HAProxy in front), [k8s-lab](https://github.com/denyall-dev/k8s-lab) runs a k3d cluster in Docker with one command, with one node or several (`agents` in its `lab.ini`).
+Two labs, same idea (a platform from Git, secrets from Vault), different depth.
+Rule of thumb: start with **k8s-lab**; take **k8s-vm-lab** when the topic is
+the nodes or the control plane themselves.
+
+| You want to learn or show | k8s-lab (k3d in Docker) | k8s-vm-lab (kubeadm on VMs) |
+| --- | --- | --- |
+| A full CI/CD pipeline with a free GitHub org: code → CI → image → GitOps → running app | **yes**, wired: `./lab apps`, `deploy-key`, `runner` ([docs/cicd.md](https://github.com/denyall-dev/k8s-lab/blob/main/docs/cicd.md)) | Argo CD is there, the pipeline is not wired |
+| DevSecOps on that pipeline: scanning, SBOM, signing, admission policies, attacks on CI | **yes** | possible, more manual |
+| Identity and authorization: OIDC, token exchange, workload identity, OpenFGA | **yes**, Keycloak and OpenFGA included, HTTPS | no Keycloak/OpenFGA |
+| Secrets: Vault + External Secrets | yes | yes |
+| TLS and PKI: cert-manager, local CA, mTLS | **yes** | HTTP only |
+| Scheduling, drains, node failure, NetworkPolicy across nodes | yes, with `agents` (nodes are containers) | **yes**, real VMs |
+| kubelet, API server, etcd flags; audit logs; encryption at rest; kube-bench | no | **yes** |
+| Kernel, AppArmor/seccomp, containerd, what a privileged pod reaches on a host | no (one shared kernel) | **yes** |
+| Load balancer, NFS, a database outside the cluster | no | **yes** (HAProxy, NFS, PostgreSQL VMs) |
+| Metrics and alerts: Prometheus, Grafana | no | **yes** |
+| CKA/CKS practice: kubeadm upgrade, etcd restore, broken node | no | **yes** |
+| A talk or workshop demo on a laptop | **yes**: about 40 s from stopped to ready | slow: minutes, `sudo` after each VM restart |
+
+What they cost on an Apple Silicon Mac, idle:
+
+| | k8s-lab | k8s-vm-lab |
+| --- | --- | --- |
+| RAM | Docker Desktop with ≥ 6 GB; measured 7.4 GB in its VM (one node) | about 11 GB for four VMs |
+| CPU | about 0.4 core | about 1 core |
+| Disk | about 2 GB | about 18 GB |
+| First start | about 8 minutes, one command | about 10 minutes, Terraform, `sudo` |
+| Needs | Docker | Multipass (or Vagrant/VirtualBox), Terraform, `sudo` |
 
 ## Thanks
 
